@@ -17,7 +17,7 @@ namespace FUNewsManagementSystem.API.Controllers
             _service = service;
         }
 
-        // [Authorize(Roles = "0")]
+        [Authorize(Roles = "1")]
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] NewsArticleRequest request)
         {
@@ -42,7 +42,7 @@ namespace FUNewsManagementSystem.API.Controllers
             return result != null ? Ok(ApiResponse<object>.Success("Get Success", result)) : BadRequest(ApiResponse<string>.BadRequest());
         }
 
-        // [Authorize(Roles = "0,1,2,3")]
+        [Authorize(Roles = "1")]
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, [FromBody] NewsArticleRequest request)
         {
@@ -50,7 +50,7 @@ namespace FUNewsManagementSystem.API.Controllers
             return result ? Ok(ApiResponse<string>.Success("Updated success")) : BadRequest(ApiResponse<string>.BadRequest("Update failed"));
         }
 
-        // [Authorize(Roles = "0")]
+        [Authorize(Roles = "1")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {

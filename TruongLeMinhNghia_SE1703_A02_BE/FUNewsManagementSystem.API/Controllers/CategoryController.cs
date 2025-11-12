@@ -1,6 +1,7 @@
 ﻿using FUNewsManagementSystem.Common.Common;
 using FUNewsManagementSystem.Common.Requests;
 using FUNewsManagementSystem.Service.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FUNewsManagementSystem.API.Controllers
@@ -17,6 +18,7 @@ namespace FUNewsManagementSystem.API.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "1")]
         public async Task<IActionResult> Create([FromBody] CategoryRequest request)
         {
             var result = await _categoryService.Create(request);
@@ -38,6 +40,7 @@ namespace FUNewsManagementSystem.API.Controllers
         }
 
         [HttpPut("{id}")]
+        [Authorize(Roles = "1")]
         public async Task<IActionResult> Update(int id, [FromBody] CategoryRequest request)
         {
             var result = await _categoryService.Update(id, request);
@@ -45,6 +48,7 @@ namespace FUNewsManagementSystem.API.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize(Roles = "1")]
         public async Task<IActionResult> Delete(int id)
         {
             var result = await _categoryService.Delete(id);
